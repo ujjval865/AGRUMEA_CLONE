@@ -3,25 +3,23 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { pantryContent } from "./pantryData";
 
-const PantryHero = ({ preloaderComplete }) => {
+const PantryHero = () => {
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (!preloaderComplete || !titleRef.current) return;
-
     const ctx = gsap.context(() => {
       gsap.from(titleRef.current, {
         y: 80,
         autoAlpha: 0,
         duration: 1.2,
         ease: "power3.out",
-        clearProps: "transform,opacity,visibility",
+        delay: 0.1,
       });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [preloaderComplete]);
+  }, []);
 
   return (
     <section
