@@ -7,6 +7,9 @@ import ProductShowcase from "./components/ProductShowcase/ProductShowcase";
 import PantryPage from "./pages/Pantry/PantryPage";
 import ProductionPage from "./pages/Production/ProductionPage";
 import ExperiencePage from "./pages/Experience/ExperiencePage";
+import ContactPage from "./pages/Contact/ContactPage";
+import About from "./pages/About/About";
+import Footer from "./components/Footer";
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -17,9 +20,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
-      {isLoading && (
-        <Preloader onComplete={handlePreloaderComplete} />
-      )}
+      {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
 
       <Header />
 
@@ -28,7 +29,10 @@ const App = () => {
         <Route path="/pantry" element={<PantryPage />} />
         <Route path="/production" element={<ProductionPage />} />
         <Route path="/experience" element={<ExperiencePage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/about" element={<About />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 };
