@@ -40,10 +40,10 @@ const ProductShowcase = () => {
   useBackgroundRotation({ circleRef });
 
   return (
-    <main
-      ref={sectionRef}
-      className="relative h-screen w-screen overflow-hidden bg-[#F6EAE2] select-none"
-    >
+<main
+  ref={sectionRef}
+  className="product-showcase relative h-screen w-screen overflow-hidden bg-[#F6EAE2] select-none"
+>
       {/* 1. Burgundy Background with Strictly Clipped Circular Typography */}
       <ProductBackground circleRef={circleRef} />
 

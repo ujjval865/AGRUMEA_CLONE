@@ -160,9 +160,12 @@ function NavbarMenu({ isOpen, onClose }) {
 
   useLayoutEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
-
+  
+    document.body.classList.toggle("menu-open", isOpen);
+  
     return () => {
       document.body.style.overflow = "";
+      document.body.classList.remove("menu-open");
     };
   }, [isOpen]);
 

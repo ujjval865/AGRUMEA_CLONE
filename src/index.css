@@ -48,3 +48,10 @@ body {
   overflow: visible;
   position: relative;
 }
+
+/* Prevent Home animations from flashing behind Navbar */
+
+body.menu-open .product-showcase {
+  visibility: hidden;
+  pointer-events: none;
+}
